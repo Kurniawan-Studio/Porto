@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-effective-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Artikel — Neo Kurniawan Samen Raaf</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme') || 'system';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.effectiveTheme = t === 'system'
+        ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+    } catch (e) {}
+  </script>
+  <script src="/data.js" defer></script>
+</head>
+<body id="top">
+  <main class="detail-page shell">
+    <a class="text-back mono" href="/">← Kembali ke indeks</a>
+    <span class="mono detail-label">Artikel</span>
+    <h1 class="detail-title" id="detail-title">Belum ada artikel.</h1>
+    <div class="detail-body" id="detail-body">
+      <p>Tempat ini disiapkan untuk tulisan lengkap. Belum ada tulisan yang lu kasih, jadi gw nggak mengarang judul atau isi.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var data = window.PORTFOLIO || {};
+      var id = new URLSearchParams(location.search).get('id');
+      var item = (data.articles || []).filter(function (a) { return a.id === id; })[0];
+      if (!item) return;
+      document.getElementById('detail-title').textContent = item.title || 'Artikel';
+      var body = document.getElementById('detail-body');
+      body.textContent = '';
+      (item.paragraphs || []).forEach(function (text) {
+        var p = document.createElement('p');
+        p.textContent = text;
+        body.appendChild(p);
+      });
+      if (item.date) {
+        var meta = document.createElement('p');
+        meta.className = 'mono detail-meta';
+        meta.textContent = item.date;
+        body.insertBefore(meta, body.firstChild);
+      }
+    })();
+  </script>
+</body>
+</html>
