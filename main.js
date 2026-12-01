@@ -5,6 +5,11 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function onMediaChange(query, handler) {
+    if (query.addEventListener) query.addEventListener('change', handler);
+    else if (query.addListener) query.addListener(handler);
+  }
+
   /* --- colour theme: reading comfort, persisted ------------------------- */
   var themeButton = document.querySelector('.theme-toggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -26,7 +31,7 @@
   }
 
   var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  darkQuery.addEventListener('change', function (event) {
+  onMediaChange(darkQuery, function (event) {
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
     if (!saved) {
@@ -61,6 +66,7 @@
     menu.hidden = true;
     menuButton.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    if (!restoreFocus && menu.contains(document.activeElement)) document.activeElement.blur();
     if (restoreFocus) menuButton.focus();
   }
 
@@ -85,7 +91,7 @@
       if (event.key === 'Escape' && !menu.hidden) closeMenu(true);
     });
 
-    window.matchMedia('(min-width: 900px)').addEventListener('change', function (event) {
+    onMediaChange(window.matchMedia('(min-width: 900px)'), function (event) {
       if (event.matches && !menu.hidden) closeMenu(false);
     });
   }

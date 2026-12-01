@@ -267,6 +267,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 /* ------------------------------------------------------------------ hero -- */
 
 .hero {
+  min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
