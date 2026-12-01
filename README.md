@@ -24,6 +24,7 @@ Semua konten ada di **`index.html`** dan ditandai dengan komentar `<!-- EDIT: ..
 | 4 proyek | `<!-- EDIT: project 01 -->` sampai `04` — ganti `href`, judul, deskripsi, meta, tahun |
 | Email & sosmed | `<!-- EDIT: email and social links -->` |
 | Teks about | `<!-- EDIT: about copy -->` |
+| Foto profil | `<!-- EDIT: portrait -->` — ganti placeholder dengan `<picture>`, file taruh di `assets/img/` (WebP/AVIF, `width`/`height` eksplisit, `loading="lazy"`) |
 | Judul halaman & deskripsi | baris `<title>` dan `<meta name="description">` di `<head>` |
 | Warna aksen | `--accent` di `styles.css` (`:root` dan `[data-theme="dark"]`) |
 
