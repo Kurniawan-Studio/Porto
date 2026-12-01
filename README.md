@@ -41,7 +41,13 @@ Buka `http://localhost:4173`. Atau tinggal buka `index.html` langsung di browser
 ## Deploy ke GitHub
 
 **Opsi 1 — gw yang push (kalau token tersedia)**
-Environment saat ini belum punya credential GitHub/Vercel. Kalau lu punya *Personal Access Token* (scopes: `repo`), taruh sebagai environment variable `GITHUB_TOKEN`, lalu bilang gw — gw yang buat repo dan push.
+Environment saat ini belum punya credential GitHub/Vercel. Kalau lu punya *Personal Access Token* (scope: `repo`), taruh sebagai environment variable `GITHUB_TOKEN` (dan `GITHUB_USER`), lalu bilang gw — gw yang buat repo dan push. Atau jalankan sendiri:
+
+```bash
+GITHUB_USER=username GITHUB_TOKEN=ghp_xxx sh deploy.sh
+```
+
+Token cuma dipakai sekali saat push, tidak disimpan di `.git/config`.
 
 **Opsi 2 — manual dari HP**
 1. Buka GitHub → **+ → New repository**, nama misalnya `portfolio`, pilih **Public**, jangan centang README.
