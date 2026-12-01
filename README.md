@@ -1,84 +1,82 @@
-# Portfolio — Editorial Minimalism
+# Portfolio — Editorial Minimalism × Modern Engineering
 
-Portfolio statis, mobile-first, tanpa framework. HTML + CSS + JS murni, font di-host sendiri, tanpa gambar. Ringan, cepat, dan gampang di-edit dari HP lewat GitHub web editor.
+Portfolio statis, mobile-first, tanpa framework dan **tanpa gambar sama sekali**. HTML + CSS + JavaScript murni, font di-host lokal. Seluruh konten dan data proyek tinggal di dua file: `index.html` dan `main.js`.
+
+Repo: `https://github.com/Kurniawan-Studio/Porto.git` · Hosting: Vercel (import repo ini).
 
 ## Isi folder
 
 ```
-index.html          semua teks & struktur → ini yang lu edit
-styles.css          desain, grid, warna, responsive
-main.js             interaksi (tema, menu, nav aktif, waktu Jakarta)
-assets/fonts/       font lokal (woff2)
-favicon.svg         ikon tab
-vercel.json         konfigurasi Vercel
+index.html   8 section + 2 dialog + data 6 proyek & 4 catatan
+styles.css   design tokens, grid, dark mode, 3 breakpoint, print styles
+main.js      tema 3-state, progress, menu, filter, case dialog, command palette, form
+assets/fonts font woff2 lokal (Instrument Serif, Inter Tight)
+favicon.svg  ikon tab
+404.html     halaman fallback
+vercel.json  clean URL + cache font
+deploy.sh    push GitHub sekali pakai memakai token dari environment
 ```
 
-## Cara ganti konten
+## Yang ada di website
 
-Semua konten ada di **`index.html`** dan ditandai dengan komentar `<!-- EDIT: ... -->`.
-
-| Mau ganti | Cari di `index.html` |
+| Section | Isi |
 | --- | --- |
-| Nama & monogram | `<!-- EDIT: name / monogram -->` |
-| Judul & intro hero | `<!-- EDIT: intro copy -->` (judul ada di `<h1 class="hero-title">`) |
-| 4 proyek | `<!-- EDIT: project 01 -->` sampai `04` — ganti `href`, judul, deskripsi, meta, tahun |
-| Email & sosmed | `<!-- EDIT: email and social links -->` |
-| Teks about | `<!-- EDIT: about copy -->` |
-| Foto profil | `<!-- EDIT: portrait -->` — ganti placeholder dengan `<picture>`, file taruh di `assets/img/` (WebP/AVIF, `width`/`height` eksplisit, `loading="lazy"`) |
-| Judul halaman & deskripsi | baris `<title>` dan `<meta name="description">` di `<head>` |
-| Warna aksen | `--accent` di `styles.css` (`:root` dan `[data-theme="dark"]`) |
+| Hero | Headline editorial, status, jam Jakarta live |
+| 01 Work | 6 proyek, filter disiplin, case-study dialog dengan navigasi ←/→ dan deep-link `#work/slug` |
+| 02 About | Bio, 4 fakta, 5 capabilities, 5 principles, timeline |
+| 03 Method | 4 langkah dengan diagram CSS |
+| 04 Notes | 4 tulisan + filter topik |
+| 05 Lab | 6 eksperimen visual CSS |
+| 06 Colophon | Tipografi, build, kolaborator, ukuran grid |
+| 07 Contact | Email, social, form yang menyusun `mailto:` (tanpa backend) |
 
-Alamat email juga muncul di menu mobile dan footer — cari `hello@rakapratama.com` lalu ganti semua (Ctrl/Cmd + F → replace all).
+Interaksi global: theme **light → dark → system** (tersimpan), reading-progress bar, navaktif + rail samping di desktop, command palette `⌘K / Ctrl+K` dengan pencarian dan navigasi keyboard, menu mobile, filter, dialog case study, focus trap, skip link, dan dukungan `prefers-reduced-motion`.
 
-## Lihat preview lokal
+## Cara edit konten
+
+Semua penanda ada di `index.html` dalam bentuk komentar `<!-- EDIT: ... -->`.
+
+| Mau ganti | Lokasi |
+| --- | --- |
+| Nama / monogram | `class="wordmark"` |
+| Judul + intro hero | `<h1 class="hero-title">` dan `class="hero-lead"` |
+| Proyek | `<!-- EDIT: project 01 -->` … `06`. Judul, deskripsi, tahun ada di dalam `data-*` **dan** teks kartu — ganti keduanya |
+| Isi case study | Atribut `data-summary`, `data-problem`, `data-approach`, `data-outcome`, `data-metrics` pada `<article class="project">` |
+| Filter proyek | `#work-filters` — jumlah di `<sup>` harus cocok dengan `data-tags` |
+| Catatan | `#note-list` — `data-topic` harus cocok dengan chip `#note-filters` |
+| Email & sosmedia | Cari `hello@rakapratama.com` dan ganti semua kemunculan |
+| Teks about / method / lab / colophon | Section masing-masing |
+| Judul & deskripsi tab | `<title>` dan `<meta name="description">` |
+| Warna | `--accent` di `styles.css`, untuk `light` dan `[data-effective-theme="dark"]` |
+| Domain untuk OG/JSON-LD | `https://example.com` di `<head>` (dua tempat) |
+
+## Preview lokal
 
 ```bash
 cd portfolio
 python3 -m http.server 4173
 ```
 
-Buka `http://localhost:4173`. Atau tinggal buka `index.html` langsung di browser.
+Buka `http://localhost:4173`.
 
-## Deploy ke GitHub
+## Deploy
 
-**Opsi 1 — gw yang push (kalau token tersedia)**
-Environment saat ini belum punya credential GitHub/Vercel. Kalau lu punya *Personal Access Token* (scope: `repo`), taruh sebagai environment variable `GITHUB_TOKEN` (dan `GITHUB_USER`), lalu bilang gw — gw yang buat repo dan push. Atau jalankan sendiri:
+Sudah di-push ke repo GitHub di atas. Untuk Vercel:
 
-```bash
-GITHUB_USER=username GITHUB_TOKEN=ghp_xxx sh deploy.sh
-```
+1. Buka `https://vercel.com/new` → **Import** repo `Kurniawan-Studio/Porto`.
+2. Framework: **Other**. Build command kosong, output directory `./`.
+3. **Deploy**. Setiap push ke `main` otomatis deploy ulang.
 
-Token cuma dipakai sekali saat push, tidak disimpan di `.git/config`.
+`vercel.json` mengatur `cleanUrls`, `trailingSlash: false`, dan cache font 1 tahun. Update domain di JSON-LD setelah domain Vercel final diketahui.
 
-**Opsi 2 — manual dari HP**
-1. Buka GitHub → **+ → New repository**, nama misalnya `portfolio`, pilih **Public**, jangan centang README.
-2. Unduh folder `portfolio` ke HP (gw bisa bikin zip kalau lu mau).
-3. Di halaman repo (browser HP), **Add file → Upload files**, unggah isi folder termasuk folder `assets/fonts/`.
-4. **Commit changes**.
+## Audit & QA
 
-Repo sudah gw init dengan satu commit awal, jadi kalau lu punya akses terminal tinggal:
+Script audit dijalankan dua kali sebelum push. Pemeriksaannya:
 
-```bash
-git remote add origin https://github.com/USERNAME/portfolio.git
-git branch -M main
-git push -u origin main
-```
+- HTML: html-validate, duplicate ID, anchor internal, asset lokal, label form, nama button, dialog berlabel, komentar EDIT.
+- CSS: parse PostCSS, brace balance, token dark mode, breakpoint, reduced motion, tanpa glassmorphism/gradient berwarna.
+- JS: `node --check` + eksekusi di JSDOM dengan stub `matchMedia`, `IntersectionObserver`, `dialog`, `requestAnimationFrame`.
+- Interaksi: theme cycle, menu + Escape, filter work/notes, buka/next/prev/tutup case study, command palette + Enter, validasi form, progress bar, reveal, jam, tahun.
+- Anggaran: total aset dikirim **173 KB**, nol dependency, nol request eksternal saat runtime.
 
-## Deploy ke Vercel
-
-1. Buka [vercel.com/new](https://vercel.com/new) → **Import** repo GitHub tadi.
-2. Framework: **Other** (static). Build command dikosongin, output directory `./`.
-3. Klik **Deploy**. Selesai — tiap push ke `main` otomatis deploy lagi.
-
-`vercel.json` sudah mengatur clean URL dan cache font 1 tahun.
-
-## Catatan desain
-
-- Grid 12 kolom di desktop, 1 kolom di HP; hairline 1px sebagai pemisah, bukan shadow.
-- Warna: kertas + tinta + satu aksen. Tanpa gradient, tanpa glassmorphism.
-- Satu font serif untuk judul, satu sans variabel untuk teks, monospace sistem untuk label teknis. Total ±87 KB font, di-preload dua yang paling sering dipakai.
-- JS ±4 KB, tanpa dependency. Semua konten tetap terbaca kalau JS mati.
-- Theme mengikuti preferensi sistem, bisa diganti manual, dan disimpan di `localStorage`.
-- `prefers-reduced-motion` dihormati; fokus keyboard terlihat jelas; ada skip link.
-
-Font: Instrument Serif dan Inter Tight di bawah SIL Open Font License, di-host lokal (tidak ada request ke Google Fonts saat runtime).
+Terakhir: revoking token GitHub yang dipakai untuk push disarankan setelah deploy selesai.
