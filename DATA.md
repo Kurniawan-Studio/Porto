@@ -14,7 +14,7 @@
 
 ## 2. Kontak & tautan
 
-- Email: `[BUTUH]`
+- Email: **Neoawandev@gmail.com** ✅
 - GitHub: `[BUTUH]` (repo `Kurniawan-Studio` — ini org/username atau nama tim?)
 - LinkedIn: `[BUTUH / tidak ada]`
 - X, Instagram, Are.na, Dribbble, Behance: `[BUTUH / tidak ada]`

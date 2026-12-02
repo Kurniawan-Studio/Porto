@@ -7,7 +7,7 @@ window.PORTFOLIO = {
   timezone: "Asia/Jakarta",
   experience: "1 tahun di dunia freelance dan developer profesional",
   voice: ["Berbakat walau gak terlalu rajin", "Terus improve"],
-  email: null,
+  email: "Neoawandev@gmail.com",
   socials: [
     { label: "GitHub", url: "https://github.com/Kurniawan-Studio" }
   ],
