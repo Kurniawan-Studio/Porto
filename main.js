@@ -91,7 +91,7 @@
 
   /* navigasi aktif */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
-  var sections = ['about', 'focus', 'archive', 'contact']
+  var sections = ['about', 'work', 'focus', 'contact']
     .map(function (id) { return document.getElementById(id); }).filter(Boolean);
   if ('IntersectionObserver' in window && links.length && sections.length) {
     var observer = new IntersectionObserver(function (entries) {
@@ -110,23 +110,102 @@
   }
 
   /* masuk ke viewport — fallback untuk browser tanpa view-timeline */
-  var items = Array.prototype.slice.call(document.querySelectorAll('[data-enter]'));
-  if (items.length) {
+  function initReveal() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-enter]:not(.is-in)'));
+    if (!items.length) return;
     var hasViewTimeline = window.CSS && typeof CSS.supports === 'function' && CSS.supports('animation-timeline: view()');
     if (reduce || !('IntersectionObserver' in window) || hasViewTimeline) {
       items.forEach(function (item) { item.classList.add('is-in'); });
+      return;
+    }
+    var reveal = new IntersectionObserver(function (entries, instance) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        instance.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (item) { reveal.observe(item); });
+    window.setTimeout(function () {
+      items.forEach(function (item) { item.classList.add('is-in'); });
+    }, 2500);
+  }
+  initReveal();
+
+  /* proyek dari data.js — hanya data nyata */
+  var data = window.PORTFOLIO || {};
+  var workList = document.getElementById('work-list');
+  var workEmpty = document.getElementById('work-empty');
+  var projects = Array.isArray(data.projects) ? data.projects : [];
+  if (workList) {
+    workList.textContent = '';
+    if (!projects.length) {
+      if (workEmpty) workEmpty.hidden = false;
     } else {
-      var reveal = new IntersectionObserver(function (entries, instance) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-in');
-          instance.unobserve(entry.target);
+      projects.forEach(function (project, index) {
+        var article = document.createElement('article');
+        article.className = 'work-item';
+        article.setAttribute('data-enter', '');
+        article.id = 'project-' + (project.id || String(index + 1));
+
+        var head = document.createElement('div');
+        head.className = 'work-head';
+        var idx = document.createElement('span');
+        idx.className = 'mono work-index';
+        idx.textContent = String(index + 1).padStart(2, '0');
+        var title = document.createElement('h3');
+        title.className = 'work-title';
+        title.textContent = project.title || 'Proyek';
+        var sub = document.createElement('p');
+        sub.className = 'work-sub mono';
+        sub.textContent = [project.subtitle, project.year, project.role].filter(Boolean).join(' / ');
+        head.appendChild(idx);
+        head.appendChild(title);
+        head.appendChild(sub);
+
+        var summary = document.createElement('p');
+        summary.className = 'work-summary';
+        summary.textContent = project.summary || '';
+
+        var tags = document.createElement('div');
+        tags.className = 'work-tags mono';
+        (project.tags || []).forEach(function (tag) {
+          var s = document.createElement('span');
+          s.textContent = tag;
+          tags.appendChild(s);
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      items.forEach(function (item) { reveal.observe(item); });
-      window.setTimeout(function () {
-        items.forEach(function (item) { item.classList.add('is-in'); });
-      }, 2500);
+
+        var detail = document.createElement('div');
+        detail.className = 'work-detail';
+        [['Masalah', project.problem], ['Pendekatan', project.approach], ['Hasil', project.outcome]].forEach(function (pair) {
+          if (!pair[1]) return;
+          var p = document.createElement('p');
+          var strong = document.createElement('strong');
+          strong.textContent = pair[0] + ': ';
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(pair[1]));
+          detail.appendChild(p);
+        });
+
+        var linksWrap = document.createElement('div');
+        linksWrap.className = 'work-links';
+        (project.links || []).forEach(function (link) {
+          var a = document.createElement('a');
+          a.href = link.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = (link.label || 'Link') + ' ↗';
+          linksWrap.appendChild(a);
+        });
+
+        article.appendChild(head);
+        if (project.summary) article.appendChild(summary);
+        if ((project.tags || []).length) article.appendChild(tags);
+        if (detail.childNodes.length) article.appendChild(detail);
+        if ((project.links || []).length) article.appendChild(linksWrap);
+        workList.appendChild(article);
+      });
+      initReveal();
     }
   }
 

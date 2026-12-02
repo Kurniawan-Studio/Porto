@@ -33,15 +33,35 @@
       var id = new URLSearchParams(location.search).get('id');
       var item = (data.projects || []).filter(function (p) { return p.id === id; })[0];
       if (!item) return;
-      document.getElementById('detail-title').textContent = item.title || 'Case study';
       var body = document.getElementById('detail-body');
       body.textContent = '';
-      [item.summary, item.problem, item.approach, item.outcome]
-        .filter(Boolean).forEach(function (text) {
-          var p = document.createElement('p');
-          p.textContent = text;
-          body.appendChild(p);
-        });
+      var meta = [item.subtitle, item.year, item.role].filter(Boolean).join(' / ');
+      if (meta) {
+        var m = document.createElement('p');
+        m.className = 'mono detail-meta';
+        m.textContent = meta;
+        body.appendChild(m);
+      }
+      [['Ringkasan', item.summary], ['Masalah', item.problem], ['Pendekatan', item.approach], ['Hasil', item.outcome]].forEach(function (pair) {
+        if (!pair[1]) return;
+        var p = document.createElement('p');
+        var strong = document.createElement('strong');
+        strong.textContent = pair[0] + ': ';
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(pair[1]));
+        body.appendChild(p);
+      });
+      (item.links || []).forEach(function (link) {
+        var a = document.createElement('p');
+        var anchor = document.createElement('a');
+        anchor.href = link.url;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        anchor.textContent = (link.label || 'Link') + ' ↗';
+        anchor.style.color = 'var(--accent)';
+        a.appendChild(anchor);
+        body.appendChild(a);
+      });
     })();
   </script>
 </body>

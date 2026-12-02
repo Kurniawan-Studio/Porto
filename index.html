@@ -3,11 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Neo Kurniawan Samen Raaf — frontend developer yang sedang berkembang, lahir di Jakarta. Terus improve.">
+  <meta name="description" content="Neo Kurniawan Samen Raaf — frontend developer yang sedang berkembang, lahir di Jakarta. Proyek nyata: Rancang.ai dan SelfLearn.">
   <meta name="theme-color" content="#f5f4f0">
-  <meta property="og:title" content="Neo Kurniawan Samen Raaf — Frontend Developer">
-  <meta property="og:description" content="Frontend developer yang sedang berkembang. Terus improve.">
-  <meta property="og:type" content="website">
   <title>Neo Kurniawan Samen Raaf — Frontend Developer</title>
 
   <script type="application/ld+json">
@@ -49,8 +46,8 @@
       </a>
       <nav class="nav" aria-label="Navigasi utama">
         <a href="#about">Tentang<sup>01</sup></a>
-        <a href="#focus">Fokus<sup>02</sup></a>
-        <a href="#archive">Arsip<sup>03</sup></a>
+        <a href="#work">Proyek<sup>02</sup></a>
+        <a href="#focus">Fokus<sup>03</sup></a>
         <a href="#contact">Kontak<sup>04</sup></a>
       </nav>
       <div class="header-actions">
@@ -69,8 +66,8 @@
   <div class="menu-overlay" id="menu" hidden>
     <nav class="shell menu-links" aria-label="Navigasi mobile">
       <a href="#about"><span>01</span> Tentang</a>
-      <a href="#focus"><span>02</span> Fokus</a>
-      <a href="#archive"><span>03</span> Arsip</a>
+      <a href="#work"><span>02</span> Proyek</a>
+      <a href="#focus"><span>03</span> Fokus</a>
       <a href="#contact"><span>04</span> Kontak</a>
     </nav>
     <div class="shell menu-foot mono">
@@ -80,7 +77,6 @@
   </div>
 
   <main id="main">
-    <!-- HERO — komposisi spread, bukan kotak -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="shell hero-inner">
         <div class="hero-side mono">
@@ -103,7 +99,6 @@
       <div class="shell hero-scroll mono"><span>Gulir</span><span class="hero-scroll-rule"></span><span>↓</span></div>
     </section>
 
-    <!-- TENTANG -->
     <section class="spread" id="about" aria-labelledby="about-title">
       <div class="shell spread-grid">
         <div class="spread-label mono" data-enter><span>01</span> Tentang</div>
@@ -118,10 +113,20 @@
       </div>
     </section>
 
-    <!-- FOKUS -->
+    <section class="spread" id="work" aria-labelledby="work-title">
+      <div class="shell spread-grid">
+        <div class="spread-label mono" data-enter><span>02</span> Proyek</div>
+        <div class="spread-content">
+          <h2 class="display" id="work-title" data-enter>Proyek yang <em>nyata.</em></h2>
+          <div class="work-list" id="work-list"></div>
+          <p class="fineprint mono" id="work-empty" hidden>Belum ada proyek yang bisa ditampilkan.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="spread spread-alt" id="focus" aria-labelledby="focus-title">
       <div class="shell spread-grid">
-        <div class="spread-label mono" data-enter><span>02</span> Fokus</div>
+        <div class="spread-label mono" data-enter><span>03</span> Fokus</div>
         <div class="spread-content">
           <h2 class="display" id="focus-title" data-enter>Yang gw <em>kerjakan.</em></h2>
           <ul class="focus-list">
@@ -133,27 +138,6 @@
       </div>
     </section>
 
-    <!-- ARSIP: kosong jujur, bukan data palsu -->
-    <section class="spread archive" id="archive" aria-labelledby="archive-title">
-      <div class="shell spread-grid">
-        <div class="spread-label mono" data-enter><span>03</span> Arsip</div>
-        <div class="spread-content">
-          <h2 class="display" id="archive-title" data-enter>Belum banyak yang <em>bisa ditunjuk.</em></h2>
-          <div class="archive-cols">
-            <div class="archive-col" data-enter>
-              <span class="mono label">Proyek</span>
-              <p>Belum ada proyek yang gw tampilkan di sini. Begitu ada detail aslinya, tiap proyek bakal punya halaman case study sendiri.</p>
-            </div>
-            <div class="archive-col" data-enter>
-              <span class="mono label">Tulisan</span>
-              <p>Belum ada artikel yang dipublikasikan. Tempat ini disiapkan untuk tulisan lengkap, bukan tautan ke luar.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- KONTAK -->
     <section class="spread contact" id="contact" aria-labelledby="contact-title">
       <div class="shell spread-grid">
         <div class="spread-label mono" data-enter><span>04</span> Kontak</div>

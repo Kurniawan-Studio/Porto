@@ -1,65 +1,38 @@
 # Portfolio — Neo Kurniawan Samen Raaf
 
-Portfolio statis, mobile-first, **tanpa gambar, tanpa framework, tanpa data rekaan**. Semua teks berasal dari data yang benar-benar diberikan Neo. Angka, klien, dan metrik yang tidak disediakan sengaja tidak ditampilkan.
+Portfolio statis, mobile-first, **tanpa gambar, tanpa framework, tanpa data rekaan**. Semua teks berasal dari data yang diberikan Neo atau sumber publik proyeknya.
 
 Repo: `https://github.com/Kurniawan-Studio/Porto.git`
 
 ## Isi folder
 
 ```
-index.html    halaman utama: hero, tentang, fokus, arsip, kontak
+index.html    halaman utama: hero, tentang, proyek, fokus, kontak
 styles.css    tipografi editorial, spread asimetris, motion scroll-driven, shadow
-main.js       tema 3-state, progress, menu, nav aktif, jam Jakarta
-data.js       SATU-SATUNYA sumber data proyek & artikel (kosong = tidak ditampilkan)
+main.js       tema 3-state, progress, menu, nav aktif, render proyek dari data.js
+data.js       SATU-SATUNYA sumber data proyek & artikel
 case.html     kerangka halaman case study, diisi dari data.js
 article.html  kerangka halaman artikel lengkap, diisi dari data.js
 404.html      halaman fallback
 favicon.svg   monogram N
 vercel.json   clean URL + cache font
-DATA.md       form pengumpulan data asli (untuk melengkapi yang belum ada)
+DATA.md       form pengumpulan data asli
 ```
 
-## Prinsip revisi terbaru
+## Proyek yang ditampilkan
 
-- Nama, role, lokasi, pengalaman, dan kalimat khas **persis seperti yang disampaikan Neo**.
-- Tidak ada "7 tahun", tidak ada "24 proyek", tidak ada klien/judul/Metrik karangan.
-- Tidak ada kotak-kartu. Komposisi memakai baris hairline, spread asimetris, dan skala tipografi besar.
-- Motion: entrance bertahap, scroll-driven reveal, transisi state, hover dengan shadow berlapis. Tetap ringan dan mati otomatis dengan `prefers-reduced-motion`.
+- **Rancang.ai** — https://kurniawan-studio.github.io/Rancang.AI/  
+  Prompt Engineering Studio: wizard 7 langkah, pratinjau real-time, 8 lapisan instruksi, template, localStorage. (Sumber: halaman live + repo publik)
+- **SelfLearn** — https://kurniawan-studio.github.io/SelfLearn/  
+  Ruang belajar otodidak Neo: arsip kode/proyek latihan/catatan riset/eksperimen, UI dashboard + reader. (Sumber: repo publik + halaman live)
 
-## Cara mengisi data asli
+## Prinsip
 
-Buka `DATA.md`. Field bertanda `[BUTUH]` belum diterima. Isi lewat GitHub web editor atau paste ke chat. Untuk proyek dan artikel, isi array di `data.js`:
-
-```js
-projects: [{
-  id: "nama-proyek",
-  title: "Nama Proyek",
-  summary: "...",
-  problem: "...",
-  approach: "...",
-  outcome: "..."
-}],
-articles: [{
-  id: "judul-artikel",
-  title: "Judul",
-  date: "2026-01-01",
-  paragraphs: ["...", "..."]
-}]
-```
-
-Halaman `case.html?id=...` dan `article.html?id=...` otomatis menampilkan isinya. Selama array kosong, kedua halaman jujur mengatakan belum ada konten.
-
-## Preview lokal
-
-```bash
-cd portfolio
-python3 -m http.server 4173
-```
-
-## Deploy
-
-Repo GitHub sudah berisi commit terbaru. Untuk Vercel: import repo, framework **Other**, build command kosong, output `./`. Atau kasih `VERCEL_TOKEN` kalau mau gw yang deploy.
+- Nama, role, lokasi, pengalaman, dan kalimat khas sesuai yang disampaikan Neo.
+- Tidak ada angka/klien/metrik karangan. Klaim README proyek tidak disalin mentah ke portofolio.
+- Editorial spread, bukan kartu. Motion punya fungsi; `prefers-reduced-motion` dimatikan otomatis.
+- Nol gambar, nol runtime dependency eksternal.
 
 ## Audit
 
-Script audit dijalankan dua kali sebelum push: validasi HTML, parse CSS, syntax JS, eksekusi JSDOM (tema, menu, progress, reveal, jam), pengecekan identitas, larangan data rekaan, larangan gambar/glassmorphism/gradient warna, dan anggaran ukuran.
+Dijalankan 2× sebelum push: HTML validate, CSS parse, JS syntax, JSDOM runtime (tema, menu, progress, render proyek, link, reveal, jam), cek identitas & anti data rekaan.
